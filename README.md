@@ -1,13 +1,10 @@
-# Naam van jouw project
+IMI Project
 
-## Project
-Beschrijf hier je project
-
-## Extra info
-Plaats hier de nodig informatie om het
-project te kunnen uitvoeren:
-
-- API keys of nodige secrets
-- Logingegevens
-- Database configuraties
-- ...
+.NET 
+.NET API 
+.NET Core
+WPF
+Bootstrap 
+Vue
+Blazor
+Xamarin 
