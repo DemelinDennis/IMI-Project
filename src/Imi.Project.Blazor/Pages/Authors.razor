@@ -1,0 +1,88 @@
+﻿@page "/authors"
+@inject ICRUDService<AuthorListItem, AuthorItem> service;
+
+<h2>Authors</h2>
+<div class="mt-3">
+    @if (!string.IsNullOrEmpty(error))
+    {
+        <div class="alert alert-danger">
+            @error
+        </div>
+    }
+
+    @if (currentAuthor == null)
+    {
+        <AuthorsList AuthorListItems="authorListItems"
+                               OnAddClick="AddAuthor"
+                               OnEditClick="EditAuthor"
+                               OnDeleteClick="DeleteAuthor">
+        </AuthorsList>
+    }
+    else
+    {
+        <Author author="currentAuthor"
+                         OnSaveClick="SaveAuthor"
+                         OnCancelClick="ShowList">
+        </Author>
+    }
+</div>
+
+@code {
+    private AuthorListItem[] authorListItems;
+    private AuthorItem currentAuthor;
+    private string error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await ShowList();
+    }
+
+    public async Task ShowList()
+    {
+        authorListItems = await service.GetList();
+        this.currentAuthor = null;
+    }
+
+    public async Task AddAuthor()
+    {
+        this.currentAuthor = await service.GetNew();
+    }
+
+    public async Task EditAuthor(AuthorListItem item)
+    {
+        this.currentAuthor = await service.Get(item.Id);
+    }
+
+    public async Task SaveAuthor(AuthorItem item)
+    {
+        try
+        {
+            if (currentAuthor.Id == 0)
+            {
+                await service.Create(currentAuthor);
+            }
+            else
+            {
+                await service.Update(currentAuthor);
+            }
+            await this.ShowList();
+        }
+        catch (Exception ex)
+        {
+            this.error = ex.Message;
+        }
+    }
+
+    public async Task DeleteAuthor(AuthorListItem item)
+    {
+        try
+        {
+            await service.Delete(item.Id);
+            await this.ShowList();
+        }
+        catch (Exception ex)
+        {
+            this.error = ex.Message;
+        }
+    }
+}

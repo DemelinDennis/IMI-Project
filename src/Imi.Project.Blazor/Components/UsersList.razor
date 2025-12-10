@@ -1,0 +1,40 @@
+﻿<button class="btn btn-primary" @onclick="OnAddClick">Add User</button>
+<table class="table mt-3">
+    <thead>
+        <tr>
+            <th></th>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Login Name</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in UserListItems)
+        {
+            <tr>
+                <td><button class="btn btn-warning" @onclick="e => OnEditClick.InvokeAsync(item)">Edit</button></td>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>@item.LoginName</td>
+                <td><button class="btn btn-danger" @onclick="e => OnDeleteClick.InvokeAsync(item)">Delete</button></td>
+            </tr>
+
+        }
+    </tbody>
+</table>
+
+@code {
+
+    [Parameter]
+    public UserListItem[] UserListItems { get; set; }
+
+    [Parameter]
+    public EventCallback OnAddClick { get; set; }
+
+    [Parameter]
+    public EventCallback<UserListItem> OnEditClick { get; set; }
+
+    [Parameter]
+    public EventCallback<UserListItem> OnDeleteClick { get; set; }
+}

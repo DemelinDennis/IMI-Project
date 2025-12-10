@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Imi.Project.Mobile.RegisterPage">
+    <ContentPage.Resources>
+        <StyleSheet Source="Assets/style.css" />
+    </ContentPage.Resources>
+    <ContentPage.Content>
+        <StackLayout>
+            <Label Text="Registreren"
+                VerticalOptions="StartAndExpand" 
+                HorizontalOptions="CenterAndExpand" />
+            <Entry x:Name="txtName"      
+                   Placeholder="Name"              
+                   WidthRequest="300"
+                   MinimumWidthRequest="150"
+                   VerticalOptions="Center" 
+                   HorizontalOptions="CenterAndExpand"/>
+            <Entry x:Name="txtPassword" 
+                   Placeholder="RepeatPassword"
+                   WidthRequest="300"
+                   MinimumWidthRequest="150"
+                   VerticalOptions="Start" 
+                   HorizontalOptions="Center"/>
+            <Entry x:Name="txtRepeatPassword" 
+                   Placeholder="RepeatPassword"
+                   WidthRequest="300"
+                   MinimumWidthRequest="150"
+                   VerticalOptions="Start" 
+                   HorizontalOptions="Center"/>
+            <Button x:Name="btnCreateAcc"
+                    Text="Login"
+                    VerticalOptions="CenterAndExpand" 
+                   HorizontalOptions="Center"
+                    Clicked="btnCreateAcc_Clicked"/>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

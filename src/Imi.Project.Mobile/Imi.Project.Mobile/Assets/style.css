@@ -1,0 +1,20 @@
+﻿stacklayout {
+    background-color: #a0d1d3;
+    opacity: 1;
+}
+label {
+    color: black;
+    font-size: large;
+}
+entry {
+    color: deeppink;
+    font-size: medium;
+    background-color: black;
+}
+Grid {
+    border: solid;
+    border-color:red;
+}
+#titelGrid {
+    background-color: #a0d1d3;
+}

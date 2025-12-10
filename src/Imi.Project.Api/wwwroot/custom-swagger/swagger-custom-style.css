@@ -1,0 +1,14 @@
+﻿.swagger-ui .topbar {
+    background-color: #005C3F;
+}
+.swagger-ui {
+    background-color: powderblue;
+}
+.opblock-section-header {
+    background-color:aqua;
+    border: 2px solid #000000;
+}
+.main {
+    text-align: end;
+    font-family: Courier New, Courier, monospace;
+}

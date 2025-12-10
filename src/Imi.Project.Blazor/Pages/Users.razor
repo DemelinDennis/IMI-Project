@@ -1,0 +1,88 @@
+﻿@page "/users"
+@inject ICRUDService<UserListItem, UserItem> service;
+
+<h2>User</h2>
+<div class="mt-3">
+    @if (!string.IsNullOrEmpty(error))
+    {
+        <div class="alert alert-danger">
+            @error
+        </div>
+    }
+
+    @if (currentUser == null)
+    {
+        <UsersList UserListItems="userListItems"
+                     OnAddClick="AddUser"
+                     OnEditClick="EditUser"
+                     OnDeleteClick="DeleteUser">
+        </UsersList>
+    }
+    else
+    {
+        <User Item="currentUser"
+                 OnSaveClick="SaveUser"
+                 OnCancelClick="ShowList">
+        </User>
+    }
+</div>
+
+@code {
+    private UserListItem[] userListItems;
+    private UserItem currentUser;
+    private string error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await ShowList();
+    }
+
+    public async Task ShowList()
+    {
+        userListItems = await service.GetList();
+        this.currentUser = null;
+    }
+
+    public async Task AddUser()
+    {
+        this.currentUser = await service.GetNew();
+    }
+
+    public async Task EditUser(UserListItem item)
+    {
+        this.currentUser = await service.Get(item.Id);
+    }
+
+    public async Task SaveUser(UserItem item)
+    {
+        try
+        {
+            if (currentUser.Id == 0)
+            {
+                await service.Create(currentUser);
+            }
+            else
+            {
+                await service.Update(currentUser);
+            }
+            await this.ShowList();
+        }
+        catch (Exception ex)
+        {
+            this.error = ex.Message;
+        }
+    }
+
+    public async Task DeleteUser(UserListItem item)
+    {
+        try
+        {
+            await service.Delete(item.Id);
+            await this.ShowList();
+        }
+        catch (Exception ex)
+        {
+            this.error = ex.Message;
+        }
+    }
+}

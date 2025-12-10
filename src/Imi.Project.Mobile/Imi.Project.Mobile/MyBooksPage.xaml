@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Imi.Project.Mobile.MyBooksPage">
+    <ContentPage.Resources>
+        <StyleSheet Source="Assets/style.css" />
+    </ContentPage.Resources>
+    <ContentPage.Content>
+        <StackLayout>
+            <Grid x:Name="titelGrid" ColumnDefinitions="1*, 1" RowDefinitions="1*, 2">
+                <Button x:Name="btnMyAccount"
+                    Text="Mijn account"
+                    VerticalOptions="Start" 
+                   HorizontalOptions="Start"
+                    Clicked="btnMyAccount_Clicked"/>            
+                <Button x:Name="btnAddBook"
+                    Text="Aanpassen"
+                    VerticalOptions="End" 
+                   HorizontalOptions="End"
+                    Clicked="btnAddBook_Clicked"/>                
+                <Label Text="Mijn boeken"                   
+                VerticalOptions="Center" 
+                HorizontalOptions="Center"/>
+            </Grid>
+            <Grid x:Name="ItemGridTitle" ColumnDefinitions="1*, 1" RowDefinitions="1*, 2">
+                <Label x:Name="lblName" 
+                   Text="book name"
+                    VerticalOptions="Start" 
+                   HorizontalOptions="Start"/>
+                <Label x:Name="lblPages"
+                    Text="Pages"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center"/>
+                <Label x:Name="lblDate"
+                    Text="Date"
+                    VerticalOptions="End" 
+                   HorizontalOptions="End"/>
+            </Grid>
+            <Grid x:Name="stackLayout"
+                  VerticalOptions="StartAndExpand" 
+                   HorizontalOptions="StartAndExpand">
+                
+            </Grid>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

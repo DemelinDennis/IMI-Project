@@ -1,0 +1,28 @@
+﻿<EditForm Model="@Item" OnValidSubmit="@(e => OnSaveClick.InvokeAsync(Item))">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="form-group">
+        <label for="name">Name: </label>
+        <InputText id="name" @bind-Value="Item.Name" class="form-control" />
+        <ValidationMessage For="@(() => Item.Name)" />
+    </div>
+
+    <div class="form-group">
+        <label for="name">Login Name: </label>
+        <InputTextArea id="name" @bind-Value="Item.LoginName" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <button type="button" class="btn btn-warning" @onclick="OnCancelClick">Cancel</button>
+</EditForm>
+
+@code {
+    [Parameter]
+    public UserItem Item { get; set; }
+
+    [Parameter]
+    public EventCallback<UserItem> OnSaveClick { get; set; }
+    [Parameter]
+    public EventCallback OnCancelClick { get; set; }
+}
